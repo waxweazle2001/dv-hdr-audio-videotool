@@ -52,6 +52,7 @@ Neues seit Version 1.13 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. A
 - Im Protokoll unten stehen alle Schritte. Grün heißt in Ordnung, gelb ist ein Hinweis, rot ein Fehler.
 - Beim Schließen während einer laufenden Arbeit fragt das Programm nach, ob abgebrochen werden soll.
 - **Fenstergröße** passt sich der Anzeigeskalierung an (z. B. 150 % auf einem 4K-Bildschirm): Das Fenster startet groß genug, dass jede Seite samt Statuszeile und Protokoll ohne Bildlauf passt, höchstens so groß wie der Bildschirm.
+- 🔧 **Mehr Platz fürs Protokoll auf der Sync-Seite**: Der Leerraum zwischen den Untertitellisten und den Optionen ist entfernt, das Protokoll ist dadurch deutlich höher.
 - **Atmos und DTS:X werden erkannt**: Tonspuren mit Dolby Atmos (TrueHD oder E-AC3) oder DTS:X stehen als z. B. „TRUEHD Atmos 7.1“ in den Listen, und der Namensvorschlag enthält „Atmos“. Im Bereich Audio weist das Programm darauf hin, dass Atmos beim Wandeln einer E-AC3-Spur verloren geht und nur das Kanal-Bett bleibt. Gleiches gilt in Sync: Bei reinem Versatz bleibt Atmos immer erhalten, denn die Spur wird nur verschoben. Muss eine E-AC3-Atmos-Spur wegen anderer Geschwindigkeit oder Schnittunterschieden neu kodiert werden, steht ein Hinweis im Protokoll, und der Namensvorschlag enthält dann kein „Atmos“ mehr. TrueHD wird nie neu kodiert.
 - Wiederholt ein Werkzeug dieselbe Meldung sehr oft (z. B. bei einer beschädigten Datei), zeigt das Protokoll sie nur fünfmal und danach „… weitere gleichartige Meldungen werden nicht mehr angezeigt“ – das Fenster bleibt bedienbar.
 - Ist das Fenster kleiner als der Inhalt einer Seite, lässt sich die Seite mit dem Mausrad bzw. der Bildlaufleiste verschieben.
@@ -312,9 +313,9 @@ Der Bereich Sync gleicht zwei Fassungen eines Films ab und baut Tonspuren und au
 
 *Sync – eine rohe TrueHD-Datei (.thd) als Quelle: Sie wird gerade verlustfrei in eine MKA umgepackt, der Fortschritt steht im Feld*
 
-![Sync – eine TrueHD-Atmos-Spur als Quelle: „TRUEHD Atmos 7.1“ wird erkannt; bei reinem Versatz wird sie ohne Wandlung übernommen, Atmos bleibt erhalten](Bilder/19_sync_truehd.png)
+![Sync – eine reine TrueHD-Spur als Quelle, fertig analysiert: Bei reinem Versatz wird sie ohne Wandlung übernommen, auch Atmos bleibt so erhalten](Bilder/19_sync_truehd.png)
 
-*Sync – eine TrueHD-Atmos-Spur als Quelle: „TRUEHD Atmos 7.1“ wird erkannt; bei reinem Versatz wird sie ohne Wandlung übernommen, Atmos bleibt erhalten*
+*Sync – eine reine TrueHD-Spur als Quelle, fertig analysiert: Bei reinem Versatz wird sie ohne Wandlung übernommen, auch Atmos bleibt so erhalten*
 
 - **Schnelles Zusammenführen mit Nachmessen**: Das Muxen selbst läuft wie in MKVToolNix (mkvmerge, ohne Wandlung). Beim anschließenden Nachmessen wird der Ton des Ziels aus der Analyse wiederverwendet und die fertige Datei nur an 24 gleichmäßig verteilten Stellen angesprungen; reicht das nicht für eine sichere Aussage, wird doch die ganze Spur gelesen. Bei einem 50-GB-Film dauert das etwa 17 s.
 

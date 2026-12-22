@@ -2,6 +2,10 @@
 
 🆕 = neu · 🔧 = behoben
 
+## Version 1.17 (22.12.2026)
+
+- 🔧 **Sync: Leerraum entfernt**, der zwischen den Untertitellisten und den Optionen entstand. Das Protokoll ist dadurch deutlich höher.
+
 ## Version 1.16 (22.12.2026)
 
 - 🆕 **HDR10 und HDR10+ der Dolby-Vision-Quelle** werden automatisch mit übernommen. Das Feld „HDR-Quelle“ ist nur noch nötig, wenn sie aus einer anderen Datei kommen sollen. Das gilt auch in der Stapelverarbeitung.
