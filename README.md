@@ -142,7 +142,7 @@ Der Knopf **Werkzeuge** unten in der Seitenleiste öffnet die Übersicht der Hil
 - **Temp-Ordner und AppData werden bei der Suche übergangen.** Dort liegen nur Reste, Zwischenkopien und Caches; ein so gemerktes Werkzeug konnte verschwinden, sobald Windows aufräumt. Ausnahmen sind echte Installationsorte im Profil: AppData\Local\Programs (Installation nur für diesen Benutzer) und per winget installierte Programme. Ein bereits gemerkter Pfad im Temp-Ordner wird verworfen und das Werkzeug neu gesucht; „Pfad wählen“ nimmt keine Datei aus dem Temp-Ordner an.
 - **Pfad wählen** legt fest, welche Datei verwendet wird (z. B. eine vorhandene MKVToolNix-Installation).
 - Bei eac3to gibt es keine automatische Versionsabfrage; **Archiv wählen …** übernimmt ein heruntergeladenes Archiv.
-- **Nach Updates suchen** prüft alle Werkzeuge. Mit „Beim Programmstart nach Updates suchen“ geschieht das automatisch; gefundene Updates werden dann in einem eigenen Fenster angeboten, einzelne Versionen lassen sich überspringen.
+- **Nach Updates suchen** prüft alle Werkzeuge. Mit „Beim Programmstart nach Updates suchen“ geschieht das automatisch; gefundene Updates werden dann in einem eigenen Fenster angeboten, einzelne Versionen lassen sich überspringen. Sind alle Updates eingespielt, schließt sich das Fenster von selbst, und das Ergebnis steht im Protokoll.
 - **Alle updaten** erscheint neben „Nach Updates suchen“, sobald mehrere Werkzeuge eine neue Version haben (in Klammern steht die Anzahl). Nach einer Rückfrage mit allen Versionen werden die Updates nacheinander geladen und eingerichtet; der Fortschritt steht unten im Fenster. Schlägt ein Werkzeug fehl, werden die übrigen trotzdem aktualisiert und der Fehler wird gemeldet.
 
 > [!IMPORTANT]

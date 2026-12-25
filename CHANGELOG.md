@@ -2,6 +2,11 @@
 
 🆕 = neu · 🔧 = behoben
 
+## Version 1.18 (25.12.2026)
+
+- 🔧 **Update-Fenster beim Programmstart** schließt sich nach dem Update jetzt von selbst. Bisher blieb es stehen, flackerte nur kurz und lud bei jedem Klick auf „Alle aktualisieren“ dasselbe Update erneut. Das betraf FFmpeg, MKVToolNix, dovi_tool und tsMuxeR.
+- 🔧 Schlägt ein Update fehl, werden die übrigen trotzdem eingespielt; das Fenster bleibt dann mit der Fehlermeldung offen.
+
 ## Version 1.17 (22.12.2026)
 
 - 🔧 **Sync: Leerraum entfernt**, der zwischen den Untertitellisten und den Optionen entstand. Das Protokoll ist dadurch deutlich höher.
