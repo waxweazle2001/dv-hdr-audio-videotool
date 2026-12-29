@@ -26,7 +26,7 @@ Benötigt Windows 10 oder 11 (64 Bit). Das Setup starten und den Schritten folge
 
 Das DV/HDR Audio-/Videotool fasst vier Werkzeuge rund um UHD-Filme in einem Programm zusammen. Alle Arbeiten laufen auf dem eigenen PC; das Programm verändert nie die Ausgangsdateien, sondern legt immer neue Dateien an.
 
-Neues seit Version 1.13 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
+Neues aus Version 1.19 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
 
 | Bereich | Wofür |
 | --- | --- |
@@ -52,7 +52,6 @@ Neues seit Version 1.13 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. A
 - Im Protokoll unten stehen alle Schritte. Grün heißt in Ordnung, gelb ist ein Hinweis, rot ein Fehler.
 - Beim Schließen während einer laufenden Arbeit fragt das Programm nach, ob abgebrochen werden soll.
 - **Fenstergröße** passt sich der Anzeigeskalierung an (z. B. 150 % auf einem 4K-Bildschirm): Das Fenster startet groß genug, dass jede Seite samt Statuszeile und Protokoll ohne Bildlauf passt, höchstens so groß wie der Bildschirm.
-- 🔧 **Mehr Platz fürs Protokoll auf der Sync-Seite**: Der Leerraum zwischen den Untertitellisten und den Optionen ist entfernt, das Protokoll ist dadurch deutlich höher.
 - **Atmos und DTS:X werden erkannt**: Tonspuren mit Dolby Atmos (TrueHD oder E-AC3) oder DTS:X stehen als z. B. „TRUEHD Atmos 7.1“ in den Listen, und der Namensvorschlag enthält „Atmos“. Im Bereich Audio weist das Programm darauf hin, dass Atmos beim Wandeln einer E-AC3-Spur verloren geht und nur das Kanal-Bett bleibt. Gleiches gilt in Sync: Bei reinem Versatz bleibt Atmos immer erhalten, denn die Spur wird nur verschoben. Muss eine E-AC3-Atmos-Spur wegen anderer Geschwindigkeit oder Schnittunterschieden neu kodiert werden, steht ein Hinweis im Protokoll, und der Namensvorschlag enthält dann kein „Atmos“ mehr. TrueHD wird nie neu kodiert.
 - Wiederholt ein Werkzeug dieselbe Meldung sehr oft (z. B. bei einer beschädigten Datei), zeigt das Protokoll sie nur fünfmal und danach „… weitere gleichartige Meldungen werden nicht mehr angezeigt“ – das Fenster bleibt bedienbar.
 - Ist das Fenster kleiner als der Inhalt einer Seite, lässt sich die Seite mit dem Mausrad bzw. der Bildlaufleiste verschieben.
@@ -166,7 +165,7 @@ In diesem Bereich werden Dolby Vision, HDR10+ und HDR10-Grunddaten aus einer Que
 
 Mindestens eine der beiden Quellen muss angegeben sein. Nach dem Ablegen zeigt jedes Feld, was in der Datei steckt, z. B. „HDR10, kein Dolby Vision“ oder „Dolby Vision 8.1 – Fallback: HDR10“.
 
-- 🆕 **HDR10 und HDR10+ kommen automatisch mit**: Bringt die Dolby-Vision-Quelle HDR10+ oder HDR10-Grunddaten mit, werden sie im selben Durchgang übernommen. Dieselbe Datei muss nicht mehr zusätzlich ins Feld „HDR-Quelle“. Was im Ziel schon vorhanden ist, bleibt erhalten, solange „Vorhandene Daten ersetzen“ nicht gesetzt ist. Reine RPU-Dateien und Dolby Vision Profil 5 enthalten keine solchen Daten.
+- **HDR10 und HDR10+ kommen automatisch mit**: Bringt die Dolby-Vision-Quelle HDR10+ oder HDR10-Grunddaten mit, werden sie im selben Durchgang übernommen. Dieselbe Datei muss nicht mehr zusätzlich ins Feld „HDR-Quelle“. Was im Ziel schon vorhanden ist, bleibt erhalten, solange „Vorhandene Daten ersetzen“ nicht gesetzt ist. Reine RPU-Dateien und Dolby Vision Profil 5 enthalten keine solchen Daten.
 
 ### Optionen
 
@@ -187,7 +186,7 @@ Mindestens eine der beiden Quellen muss angegeben sein. Nach dem Ablegen zeigt j
 - **Format**: Zielfilm HEVC, 10 Bit 4:2:0, HDR10/PQ; Profil und Vollständigkeit der Dolby-Vision-Daten (für jedes Bild eine RPU); Vollständigkeit von HDR10+.
 - **Bildanzahl**: Ziel und Quellen werden Bild für Bild gezählt.
 - **Bildausschnitt**: Seitenverhältnis und schwarze Balken werden gemessen und verglichen. Eine andere Auflösung ist erlaubt; der Dolby-Vision-Bildbereich wird dann automatisch umgerechnet.
-- 🆕 **Andere Balken bei gleichem Bild werden automatisch umgerechnet**: Zeigen Ziel und Quelle dasselbe Bild, sind aber unterschiedlich beschnitten (z. B. 3840×1600 gegen 3840×2160 mit Balken), rechnet das Programm den Dolby-Vision-Bildbereich (L5) selbst auf das Ziel um – ein Haken dafür ist nicht mehr nötig. Im Protokoll steht dazu ein roter HINWEIS mit dem Zusatz „Die Prüfung ist trotzdem bestanden“, damit die Abweichung nicht übersehen wird. Nur wenn auch das Bild ohne Balken ein anderes Format hat (eine Datei zeigt mehr Bild), bricht die Prüfung ab.
+- **Andere Balken bei gleichem Bild werden automatisch umgerechnet**: Zeigen Ziel und Quelle dasselbe Bild, sind aber unterschiedlich beschnitten (z. B. 3840×1600 gegen 3840×2160 mit Balken), rechnet das Programm den Dolby-Vision-Bildbereich (L5) selbst auf das Ziel um – ein Haken dafür ist nicht mehr nötig. Im Protokoll steht dazu ein roter HINWEIS mit dem Zusatz „Die Prüfung ist trotzdem bestanden“, damit die Abweichung nicht übersehen wird. Nur wenn auch das Bild ohne Balken ein anderes Format hat (eine Datei zeigt mehr Bild), bricht die Prüfung ab.
 - **Schnitt und Synchronität**: An 10 Stellen wird das Bild verglichen. Ist die Bildanzahl verschieden (z. B. anderer Vorspann), sucht das Programm den Versatz und gleicht ihn aus: Die Dolby-Vision- und HDR10+-Daten werden passend verschoben, fehlende Bilder am Anfang oder Ende bekommen die Daten des ersten bzw. letzten Quellbildes.
 - **Bildrate**: Darf verschieden sein (z. B. 24 gegen 23,976 fps). Die Daten gehören zu einzelnen Bildern und werden Bild für Bild übernommen; die fertige Datei behält die Bildrate des Ziels.
 - **UHD-BD-Header**: Fehlende Farbangaben (VUI), AUD und Header-Wiederholung an jedem Zugriffspunkt werden ergänzt.
@@ -354,7 +353,9 @@ Neben den Untertiteln in der Quelle lassen sich auch einzelne Untertiteldateien 
 
 ### Optionen
 
-- **Erste neue Tonspur als Standard** – die erste übernommene Spur wird zur Standardspur. Ohne Haken bleibt die Standardspur des Ziels. Die Standardspur steht in der neuen Datei immer an erster Stelle; bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen.
+- **Erste neue Tonspur als Standard** – die erste übernommene Spur wird zur Standardspur. Ohne Haken bleibt die Standardspur des Ziels.
+- 🆕 **Reihenfolge der Spuren**: Die Standard-Tonspur steht in der neuen Datei immer an erster Stelle. Bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen. Das gilt auch in der Stapelverarbeitung.
+- 🔧 **Nur Untertitel hinzugefügt**: Der Ton des Ziels behält seine Standard-Kennzeichnung.
 - **Ergebnis nachmessen** – nach dem Zusammenführen wird jede neue Spur noch einmal gegen das Ziel gemessen (an 24 Stichproben, der Ton des Ziels kommt aus der Analyse). Bleibt eine Abweichung von 8 ms oder mehr, wird sie korrigiert und neu gemuxt.
 - **Temporäre Dateien löschen**.
 - **Immer vollständig analysieren (mit Bildvergleich)** – überspringt die Schnellprüfung und vergleicht immer auch das Bild (siehe unten). Normalerweise nicht nötig.
@@ -370,8 +371,8 @@ Neben den Untertiteln in der Quelle lassen sich auch einzelne Untertiteldateien 
 
 Das Ergebnis zeigt Geschwindigkeitsunterschied (z. B. PAL-Beschleunigung 25 → 24 fps), Versatz am Anfang und gegebenenfalls Schnittunterschiede (fehlende oder zusätzliche Szenen) mit Zeitangaben.
 
-- 🔧 **Abschnitte ohne vergleichbaren Ton**: Passen alle Tonmessungen zum selben Versatz, ist der Ton aber an einzelnen Stellen länger als 2,5 Minuten nicht vergleichbar (leise Szene, andere Musik), prüft das Programm nur diese Abschnitte im Bild: Die Szenenwechsel dort müssen in beiden Fassungen mit demselben Versatz zusammenpassen. Ein kompletter Bildvergleich ist dann nicht nötig, das Protokoll nennt die geprüften Abschnitte. Nur wenn das Bild dort nicht passt oder es zu wenige Szenenwechsel gibt, folgt die vollständige Analyse, und das Protokoll nennt den Grund.
-- 🔧 **Kein Versatz**: Liegt der Ton der Quelle schon passend (unter 1 ms), steht im Ergebnis „Versatz: keiner“, und die Spuren werden ohne Verschiebung übernommen.
+- **Abschnitte ohne vergleichbaren Ton**: Passen alle Tonmessungen zum selben Versatz, ist der Ton aber an einzelnen Stellen länger als 2,5 Minuten nicht vergleichbar (leise Szene, andere Musik), prüft das Programm nur diese Abschnitte im Bild: Die Szenenwechsel dort müssen in beiden Fassungen mit demselben Versatz zusammenpassen. Ein kompletter Bildvergleich ist dann nicht nötig, das Protokoll nennt die geprüften Abschnitte. Nur wenn das Bild dort nicht passt oder es zu wenige Szenenwechsel gibt, folgt die vollständige Analyse, und das Protokoll nennt den Grund.
+- **Kein Versatz**: Liegt der Ton der Quelle schon passend (unter 1 ms), steht im Ergebnis „Versatz: keiner“, und die Spuren werden ohne Verschiebung übernommen.
 - **Kleine Sprünge**: Unterscheiden sich zwei Fassungen nur an einzelnen Stellen um ein, zwei Bilder (bis etwa 0,3 s), erkennt schon die Schnellprüfung das abschnittsweise: Jeder Abschnitt bekommt seinen eigenen festen Versatz, ein Bildvergleich ist auch dann nicht nötig. Sprünge unter 0,2 s im Bild allein (doppelte oder fehlende Einzelbilder einer Datei) werden nicht als Schnitt gewertet, solange der Ton durchläuft.
 - **Schnittunterschied oder Tonsprung**: Springt der Versatz auch im Bild, heißt die Stelle im Ergebnis **Schnittunterschied**. Zeigt sich der Sprung nur im Ton, heißt sie **Tonsprung** – nach der Schnellprüfung mit dem Zusatz „Nur im Ton gemessen“, nach der vollständigen Analyse mit „Das Bild beider Fassungen läuft hier ohne Sprung durch“. Im zweiten Fall warnt das Ergebnis mit **ACHTUNG**: Dann ist eine der beiden verglichenen Tonspuren an diesen Stellen gegenüber ihrem eigenen Bild versetzt. Abhilfe: die Analyse mit einer anderen Spur als „Ton des Ziels (Vergleich)“ wiederholen. Verschwinden die Sprünge, lag der Fehler im bisherigen Vergleichston, und der Ton der Quelle braucht dort keinen Schnitt.
 - **Gleich schnell trotz verschiedener Bildrate**: Manche Fassungen wurden durch zusätzliche Doppelbilder auf eine andere Bildrate gebracht, z. B. von 23,976 auf 24 fps (etwa jedes 1001. Bild doppelt), ohne schneller zu werden. Das Ergebnis meldet dann „Hinweis Bildrate: … tatsächlich laufen beide gleich schnell“. Eine Tempo- oder Bildratenänderung ist dann **nicht** nötig – das Ziel auf die andere Bildrate umzustellen, würde den Ton im Lauf des Films auseinanderlaufen lassen (bei 24 gegen 23,976 fps etwa 6 s in 100 Minuten).
