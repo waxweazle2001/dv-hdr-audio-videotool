@@ -354,7 +354,7 @@ Neben den Untertiteln in der Quelle lassen sich auch einzelne Untertiteldateien 
 
 ### Optionen
 
-- **Erste neue Tonspur als Standard** – die erste übernommene Spur wird zur Standardspur.
+- **Erste neue Tonspur als Standard** – die erste übernommene Spur wird zur Standardspur. Ohne Haken bleibt die Standardspur des Ziels. Die Standardspur steht in der neuen Datei immer an erster Stelle; bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen.
 - **Ergebnis nachmessen** – nach dem Zusammenführen wird jede neue Spur noch einmal gegen das Ziel gemessen (an 24 Stichproben, der Ton des Ziels kommt aus der Analyse). Bleibt eine Abweichung von 8 ms oder mehr, wird sie korrigiert und neu gemuxt.
 - **Temporäre Dateien löschen**.
 - **Immer vollständig analysieren (mit Bildvergleich)** – überspringt die Schnellprüfung und vergleicht immer auch das Bild (siehe unten). Normalerweise nicht nötig.

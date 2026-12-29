@@ -2,6 +2,11 @@
 
 🆕 = neu · 🔧 = behoben
 
+## Version 1.19 (29.12.2026)
+
+- 🆕 **Reihenfolge der Spuren (Sync und Stapelverarbeitung)**: Die Standard-Tonspur steht immer an erster Stelle. Bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen – egal ob aus Ziel, Quelle oder Untertiteldatei.
+- 🔧 Werden nur Untertitel hinzugefügt, behält der Ton des Ziels seine Standard-Kennzeichnung.
+
 ## Version 1.18 (25.12.2026)
 
 - 🔧 **Update-Fenster beim Programmstart** schließt sich nach dem Update jetzt von selbst. Bisher blieb es stehen, flackerte nur kurz und lud bei jedem Klick auf „Alle aktualisieren“ dasselbe Update erneut. Das betraf FFmpeg, MKVToolNix, dovi_tool und tsMuxeR.
