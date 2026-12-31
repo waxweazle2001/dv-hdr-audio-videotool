@@ -26,7 +26,7 @@ Benötigt Windows 10 oder 11 (64 Bit). Das Setup starten und den Schritten folge
 
 Das DV/HDR Audio-/Videotool fasst vier Werkzeuge rund um UHD-Filme in einem Programm zusammen. Alle Arbeiten laufen auf dem eigenen PC; das Programm verändert nie die Ausgangsdateien, sondern legt immer neue Dateien an.
 
-Neues aus Version 1.19 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
+Neues aus Version 1.20 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
 
 | Bereich | Wofür |
 | --- | --- |
@@ -47,6 +47,12 @@ Neues aus Version 1.19 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Al
 ### Bedienung allgemein
 
 - Dateien werden per **Drag & Drop** in die gestrichelten Felder gezogen. Ein **Klick** öffnet die Dateiauswahl, ein **Rechtsklick** leert das Feld.
+- 🆕 **Blu-ray und UHD-Blu-ray als Quelle**: In die Quellfelder (Dolby-Vision-Quelle, HDR-Quelle, Audio, Sync-Quelle) lässt sich auch eine **ISO-Datei** oder ein **Disc-Ordner mit BDMV** ziehen. Per Klick geht es ebenfalls: die ISO oder die Datei „index.bdmv“ im Ordner BDMV auswählen.
+  - Hat die Disc mehrere Titel, zeigt ein Fenster alle mit Laufzeit, Größe, Tonspuren und Untertiteln. Der längste Titel (meist der Hauptfilm) ist vorgewählt; bei mehreren Fassungen (z. B. Kino und Extended) die passende wählen.
+  - Eine ISO wird nur lesend als Laufwerk eingehängt und wieder ausgeworfen, sobald sie nicht mehr gewählt ist oder das Programm beendet wird.
+  - Besteht der Film auf der Disc aus mehreren Abschnitten, wird er einmal verlustfrei zusammengesetzt. Dafür wird vorübergehend etwa so viel Platz gebraucht, wie der Film auf der Disc belegt (UHD: oft 50–90 GB). Die Zwischendatei wird danach gelöscht.
+  - Eine Disc geht nur als Quelle, nicht als Ziel, und nicht in der Stapelverarbeitung. DVDs werden nicht unterstützt.
+  - Das Programm entfernt keinen Kopierschutz. Verschlüsselte Discs werden erkannt und mit einer Meldung abgelehnt.
 - Nach dem Ablegen liest das Programm sofort das Format und zeigt es im Feld an (Auflösung, Codec, HDR/DV, Tonspuren).
 - Links in der Seitenleiste steht unter jedem Bereich sein Zustand (z. B. „läuft – 42 %“, „fertig“, „Meldung beachten“). Mehrere Bereiche können gleichzeitig arbeiten.
 - Im Protokoll unten stehen alle Schritte. Grün heißt in Ordnung, gelb ist ein Hinweis, rot ein Fehler.
@@ -160,7 +166,7 @@ In diesem Bereich werden Dolby Vision, HDR10+ und HDR10-Grunddaten aus einer Que
 | Feld | Was hinein gehört |
 | --- | --- |
 | Zielfilm | Der Film, der die Daten bekommt. Muss HEVC/H.265 mit 10 Bit und HDR10-Bild (PQ) sein. Bild, Ton, Untertitel und Kapitel bleiben erhalten. |
-| Dolby-Vision-Quelle | Optional. Normalerweise ein Film mit Dolby Vision (HEVC oder AV1): Dolby Vision, HDR10+ und HDR10-Grunddaten werden daraus zusammen übernommen. Auch HEVC-Dateien (.hevc, kompletter Videostrom oder nur die Dolby-Vision-Zusatzebene) und RPU-Dateien (.bin) werden akzeptiert; eine RPU-Datei enthält nur Dolby Vision. |
+| Dolby-Vision-Quelle | Optional. Normalerweise ein Film mit Dolby Vision (HEVC oder AV1): Dolby Vision, HDR10+ und HDR10-Grunddaten werden daraus zusammen übernommen. 🆕 Auch eine UHD-Blu-ray (ISO oder BDMV-Ordner) ist möglich; Dolby Vision wird dort aus der zweiten Videospur gelesen. Auch HEVC-Dateien (.hevc, kompletter Videostrom oder nur die Dolby-Vision-Zusatzebene) und RPU-Dateien (.bin) werden akzeptiert; eine RPU-Datei enthält nur Dolby Vision. |
 | HDR-Quelle | Optional, nur nötig, wenn HDR10 (Mastering-Display, MaxCLL/MaxFALL) und/oder HDR10+ aus einer anderen Datei kommen soll als Dolby Vision, z. B. weil die Dolby-Vision-Quelle keine HDR-Daten mitbringt. Ist das Feld belegt, haben seine Daten Vorrang. |
 
 Mindestens eine der beiden Quellen muss angegeben sein. Nach dem Ablegen zeigt jedes Feld, was in der Datei steckt, z. B. „HDR10, kein Dolby Vision“ oder „Dolby Vision 8.1 – Fallback: HDR10“.
@@ -265,6 +271,7 @@ Hier wird eine Tonspur auf eine andere Bildrate umgerechnet, etwa wenn eine Tons
 ### Bedienung
 
 - Film oder reine Tonspur in das Feld ziehen (MKV, M2TS, TS, MP4, DTS, DTS-HD, AC3, E-AC3, PCM/WAV, AAC, MP3/MP2 u. a.).
+- 🆕 Eine **Blu-ray** (ISO oder BDMV-Ordner) geht ebenso: Alle Tonspuren erscheinen mit Sprache. Die neue Tonspur liegt dann neben der ISO bzw. dem Disc-Ordner.
 - **Tonspur** wählen. Unter „Erkannt“ steht das Format und die Bildrate des Videos.
 - **Ton läuft mit (FPS)**: Die Bildrate des Videos wird vorgeschlagen. Läuft der Ton anders (z. B. wenn nur die Tonspur vorliegt), von Hand wählen.
 - **Ziel-FPS** wählen. Daneben steht die Tempoänderung in Prozent.
@@ -325,6 +332,8 @@ Die Sprache spielt beim Vergleich keine Rolle: Verglichen werden Szenenwechsel i
 
 Ziel und Quelle lassen sich per Drag & Drop oder Klick wählen. Angeboten werden alle üblichen Film- und Tonformate (MKV, MP4, M2TS, TS, AVI, MPG, VOB, WMV, WebM … sowie die Tonformate oben).
 
+🆕 Als Quelle geht auch eine **Blu-ray oder UHD-Blu-ray** (ISO oder BDMV-Ordner): Tonspuren und Untertitel (PGS) der Disc erscheinen mit ihrer Sprache in den Listen.
+
 ### Spurauswahl
 
 Unter jedem Feld steht die passende Spalte – links alles zum Ziel, rechts alles zur Quelle:
@@ -354,8 +363,7 @@ Neben den Untertiteln in der Quelle lassen sich auch einzelne Untertiteldateien 
 ### Optionen
 
 - **Erste neue Tonspur als Standard** – die erste übernommene Spur wird zur Standardspur. Ohne Haken bleibt die Standardspur des Ziels.
-- 🆕 **Reihenfolge der Spuren**: Die Standard-Tonspur steht in der neuen Datei immer an erster Stelle. Bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen. Das gilt auch in der Stapelverarbeitung.
-- 🔧 **Nur Untertitel hinzugefügt**: Der Ton des Ziels behält seine Standard-Kennzeichnung.
+- **Reihenfolge der Spuren**: Die Standard-Tonspur steht in der neuen Datei immer an erster Stelle. Bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen. Das gilt auch in der Stapelverarbeitung.
 - **Ergebnis nachmessen** – nach dem Zusammenführen wird jede neue Spur noch einmal gegen das Ziel gemessen (an 24 Stichproben, der Ton des Ziels kommt aus der Analyse). Bleibt eine Abweichung von 8 ms oder mehr, wird sie korrigiert und neu gemuxt.
 - **Temporäre Dateien löschen**.
 - **Immer vollständig analysieren (mit Bildvergleich)** – überspringt die Schnellprüfung und vergleicht immer auch das Bild (siehe unten). Normalerweise nicht nötig.

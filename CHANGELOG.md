@@ -2,6 +2,14 @@
 
 🆕 = neu · 🔧 = behoben
 
+## Version 1.20 (31.12.2026)
+
+- 🆕 **Blu-ray und UHD-Blu-ray als Quelle**: ISO-Datei oder Disc-Ordner (BDMV) direkt in das Quellfeld ziehen – in der DV/HDR Injection, bei Audio und in Sync. Hat die Disc mehrere Titel, zeigt ein Fenster alle mit Laufzeit, Tonspuren und Untertiteln; der längste ist vorgewählt.
+- 🆕 **Dolby Vision von der Disc**: Die Dolby-Vision-Daten (Profil 7) aus der zweiten Videospur werden zusammen mit HDR10 und HDR10+ gelesen.
+- 🆕 **Ton und Untertitel von der Disc**: Alle Tonspuren und in Sync auch die Untertitel erscheinen mit ihrer Sprache.
+- 🆕 Eine ISO wird nur lesend eingehängt und danach wieder ausgeworfen. Filme aus mehreren Abschnitten werden automatisch und verlustfrei zusammengesetzt.
+- 🔧 **MKV mit Dolby Vision in der zweiten Videospur** (1:1 aus einer UHD-Blu-ray) wird als Dolby-Vision-Quelle erkannt. Bisher meldete das Programm „nur im Header“.
+
 ## Version 1.19 (29.12.2026)
 
 - 🆕 **Reihenfolge der Spuren (Sync und Stapelverarbeitung)**: Die Standard-Tonspur steht immer an erster Stelle. Bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen – egal ob aus Ziel, Quelle oder Untertiteldatei.
