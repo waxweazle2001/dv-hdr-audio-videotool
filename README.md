@@ -26,7 +26,7 @@ Benötigt Windows 10 oder 11 (64 Bit). Das Setup starten und den Schritten folge
 
 Das DV/HDR Audio-/Videotool fasst vier Werkzeuge rund um UHD-Filme in einem Programm zusammen. Alle Arbeiten laufen auf dem eigenen PC; das Programm verändert nie die Ausgangsdateien, sondern legt immer neue Dateien an.
 
-Neues aus Version 1.21 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
+Neues aus Version 1.22 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
 
 | Bereich | Wofür |
 | --- | --- |
@@ -272,7 +272,6 @@ Hier wird eine Tonspur auf eine andere Bildrate umgerechnet, etwa wenn eine Tons
 
 - Film oder reine Tonspur in das Feld ziehen (MKV, M2TS, TS, MP4, DTS, DTS-HD, AC3, E-AC3, PCM/WAV, AAC, MP3/MP2 u. a.).
 - Eine **Blu-ray** (ISO oder BDMV-Ordner) geht ebenso: Alle Tonspuren erscheinen mit Sprache. Die neue Tonspur liegt dann neben der ISO bzw. dem Disc-Ordner.
-- 🔧 **Fehler „tsMuxeR konnte die Tonspur nicht demuxen (Rückgabewert 3)“ behoben**: Er trat bei Audio und Sync auf, wenn Ordner- und Dateiname zusammen sehr lang waren (Windows-Grenze 259 Zeichen). Die Zwischendateien kommen dann automatisch in einen kürzeren Ordner.
 - **Tonspur** wählen. Unter „Erkannt“ steht das Format und die Bildrate des Videos.
 - **Ton läuft mit (FPS)**: Die Bildrate des Videos wird vorgeschlagen. Läuft der Ton anders (z. B. wenn nur die Tonspur vorliegt), von Hand wählen.
 - **Ziel-FPS** wählen. Daneben steht die Tempoänderung in Prozent.
@@ -365,9 +364,15 @@ Neben den Untertiteln in der Quelle lassen sich auch einzelne Untertiteldateien 
 
 - **Erste neue Tonspur als Standard** – die erste übernommene Spur wird zur Standardspur. Ohne Haken bleibt die Standardspur des Ziels.
 - **Reihenfolge der Spuren**: Die Standard-Tonspur steht in der neuen Datei immer an erster Stelle. Bei den Untertiteln kommen zuerst alle erzwungenen (Forced), danach alle vollständigen. Das gilt auch in der Stapelverarbeitung.
-- **Ergebnis nachmessen** – nach dem Zusammenführen wird jede neue Spur noch einmal gegen das Ziel gemessen (an 24 Stichproben, der Ton des Ziels kommt aus der Analyse). Bleibt eine Abweichung von 8 ms oder mehr, wird sie korrigiert und neu gemuxt.
+- **Ergebnis nachmessen** – nach dem Zusammenführen wird jede neue Spur noch einmal gegen das Ziel gemessen (an 24 Stichproben, der Ton des Ziels kommt aus der Analyse). Bleibt eine Abweichung von 8 ms oder mehr, wird sie korrigiert und neu gemuxt. Bewusst hingenommene Abweichungen (siehe „Abweichung hinnehmen“) zählen dabei nicht.
 - **Temporäre Dateien löschen**.
-- **Immer vollständig analysieren (mit Bildvergleich)** – überspringt die Schnellprüfung und vergleicht immer auch das Bild (siehe unten). Normalerweise nicht nötig.
+- **Immer vollständig analysieren (mit Bildvergleich)** – überspringt die Schnellprüfung und vergleicht immer auch das Bild (siehe unten). Dabei wird immer alles genau ausgeglichen, die Einstellung „Abweichung hinnehmen“ gilt dann nicht. Normalerweise nicht nötig.
+- 🆕 **Abweichung hinnehmen** – legt fest, welche kleinen Abweichungen nicht ausgeglichen werden. Reicht damit ein fester Versatz für den ganzen Film, wird der Ton nur verschoben: keine Schnitte, keine Neukodierung. Echte Schnittunterschiede werden weiterhin ausgeglichen.
+  - **Genau**: gleicht jede gemessene Abweichung aus, auch wenige Millisekunden.
+  - **Normal** (Standard): Der Ton darf höchstens 40 ms zu früh oder 60 ms zu spät liegen. Das gilt nach der Rundfunknorm EBU R37 als unauffällig.
+  - **Großzügig**: höchstens 60 ms zu früh oder 90 ms zu spät. Das kann bei genauem Hinsehen auffallen.
+  - **Nachfrage nach der Analyse**: Wurden kleine Abweichungen gefunden, fragt das Programm, wie es weitergeht. **Wie ermittelt muxen** verschiebt den Ton nur und startet das Zusammenführen. **Tiefe Bildanalyse** vergleicht zusätzlich das Bild und gleicht danach alles ohne Toleranz aus, auch mit Schnitten. Lief der Bildvergleich schon, heißt der Knopf **Genau ausgleichen** und wirkt sofort.
+  - Die Einstellung lässt sich auch nach der Analyse umstellen. In der Stapelverarbeitung gilt sie ebenfalls, dort ohne Nachfrage.
 - **Bild des Ziels auf die Bildrate der Quelle bringen (z. B. für TrueHD/Atmos)** – nur nach einer Analyse mit Bildraten-Unterschied und ohne Schnittunterschiede wählbar. Das Bild des Ziels wird **ohne Neukodierung** (nur Zeitstempel) auf die Bildrate der Quelle umgestellt, z. B. 23,976 → 24 fps. Dann wird der Ton der Quelle nur verschoben, also auch **TrueHD/Atmos unverändert übernommen**. Die behaltenen Tonspuren des Ziels werden dafür umgerechnet (Tonhöhe bleibt), Untertitel und Kapitel des Ziels zeitlich angepasst. Die Option wird nach der Analyse automatisch angehakt, wenn eine angehakte Tonspur der Quelle nicht umgerechnet werden kann.
 - **Neue MKV**: Speicherort der fertigen Datei (Standard: „&lt;Ziel&gt;.sync.mkv“ neben dem Ziel).
 
@@ -383,6 +388,7 @@ Das Ergebnis zeigt Geschwindigkeitsunterschied (z. B. PAL-Beschleunigung 25 → 
 - **Abschnitte ohne vergleichbaren Ton**: Passen alle Tonmessungen zum selben Versatz, ist der Ton aber an einzelnen Stellen länger als 2,5 Minuten nicht vergleichbar (leise Szene, andere Musik), prüft das Programm nur diese Abschnitte im Bild: Die Szenenwechsel dort müssen in beiden Fassungen mit demselben Versatz zusammenpassen. Ein kompletter Bildvergleich ist dann nicht nötig, das Protokoll nennt die geprüften Abschnitte. Nur wenn das Bild dort nicht passt oder es zu wenige Szenenwechsel gibt, folgt die vollständige Analyse, und das Protokoll nennt den Grund.
 - **Kein Versatz**: Liegt der Ton der Quelle schon passend (unter 1 ms), steht im Ergebnis „Versatz: keiner“, und die Spuren werden ohne Verschiebung übernommen.
 - **Kleine Sprünge**: Unterscheiden sich zwei Fassungen nur an einzelnen Stellen um ein, zwei Bilder (bis etwa 0,3 s), erkennt schon die Schnellprüfung das abschnittsweise: Jeder Abschnitt bekommt seinen eigenen festen Versatz, ein Bildvergleich ist auch dann nicht nötig. Sprünge unter 0,2 s im Bild allein (doppelte oder fehlende Einzelbilder einer Datei) werden nicht als Schnitt gewertet, solange der Ton durchläuft.
+- 🔧 **Einzelner kleiner Tonsprung**: Ein einzelner kleiner Tonsprung wurde bei der Analyse mit Bildvergleich manchmal als winzige Tempoabweichung gedeutet. Er wird jetzt als Sprung erkannt und an der richtigen Stelle ausgeglichen.
 - **Schnittunterschied oder Tonsprung**: Springt der Versatz auch im Bild, heißt die Stelle im Ergebnis **Schnittunterschied**. Zeigt sich der Sprung nur im Ton, heißt sie **Tonsprung** – nach der Schnellprüfung mit dem Zusatz „Nur im Ton gemessen“, nach der vollständigen Analyse mit „Das Bild beider Fassungen läuft hier ohne Sprung durch“. Im zweiten Fall warnt das Ergebnis mit **ACHTUNG**: Dann ist eine der beiden verglichenen Tonspuren an diesen Stellen gegenüber ihrem eigenen Bild versetzt. Abhilfe: die Analyse mit einer anderen Spur als „Ton des Ziels (Vergleich)“ wiederholen. Verschwinden die Sprünge, lag der Fehler im bisherigen Vergleichston, und der Ton der Quelle braucht dort keinen Schnitt.
 - **Gleich schnell trotz verschiedener Bildrate**: Manche Fassungen wurden durch zusätzliche Doppelbilder auf eine andere Bildrate gebracht, z. B. von 23,976 auf 24 fps (etwa jedes 1001. Bild doppelt), ohne schneller zu werden. Das Ergebnis meldet dann „Hinweis Bildrate: … tatsächlich laufen beide gleich schnell“. Eine Tempo- oder Bildratenänderung ist dann **nicht** nötig – das Ziel auf die andere Bildrate umzustellen, würde den Ton im Lauf des Films auseinanderlaufen lassen (bei 24 gegen 23,976 fps etwa 6 s in 100 Minuten).
 

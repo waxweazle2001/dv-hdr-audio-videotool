@@ -2,6 +2,12 @@
 
 🆕 = neu · 🔧 = behoben
 
+## Version 1.22 (01.01.2027)
+
+- 🆕 **Sync: Abweichung hinnehmen**: Winzige Sprünge und Tempoabweichungen, die man nicht wahrnimmt, werden nicht mehr ausgeglichen. Der Ton wird dann nur verschoben – ohne Schnitte und ohne Neukodierung. Einstellbar: Genau, Normal (Ton höchstens 40 ms zu früh oder 60 ms zu spät, Standard) oder Großzügig (60 bzw. 90 ms). Gilt auch für die Stapelverarbeitung.
+- 🆕 **Nachfrage nach der Analyse**: Wurden kleine Abweichungen gefunden, stehen „Wie ermittelt muxen“ (nur verschieben) und „Tiefe Bildanalyse“ zur Wahl. Die tiefe Bildanalyse vergleicht das Bild und gleicht danach alles ohne Toleranz aus, auch mit Schnitten.
+- 🔧 **Kleine Tonsprünge**: Ein einzelner kleiner Tonsprung wurde bei der Analyse mit Bildvergleich manchmal als winzige Tempoabweichung gedeutet. Er wird jetzt als Sprung erkannt und an der richtigen Stelle ausgeglichen.
+
 ## Version 1.21 (01.01.2027)
 
 - 🔧 **Fehler „tsMuxeR konnte die Tonspur nicht demuxen (Rückgabewert 3)“ behoben**: Er trat bei Audio und Sync auf, wenn Ordner- und Dateiname zusammen sehr lang waren (Windows-Grenze 259 Zeichen). Die Zwischendateien kommen dann automatisch in einen kürzeren Ordner.
