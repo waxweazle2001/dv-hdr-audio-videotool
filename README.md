@@ -26,7 +26,7 @@ Benötigt Windows 10 oder 11 (64 Bit). Das Setup starten und den Schritten folge
 
 Das DV/HDR Audio-/Videotool fasst vier Werkzeuge rund um UHD-Filme in einem Programm zusammen. Alle Arbeiten laufen auf dem eigenen PC; das Programm verändert nie die Ausgangsdateien, sondern legt immer neue Dateien an.
 
-Neues aus Version 1.20 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
+Neues aus Version 1.21 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
 
 | Bereich | Wofür |
 | --- | --- |
@@ -47,7 +47,7 @@ Neues aus Version 1.20 ist mit 🆕 gekennzeichnet, behobene Fehler mit 🔧. Al
 ### Bedienung allgemein
 
 - Dateien werden per **Drag & Drop** in die gestrichelten Felder gezogen. Ein **Klick** öffnet die Dateiauswahl, ein **Rechtsklick** leert das Feld.
-- 🆕 **Blu-ray und UHD-Blu-ray als Quelle**: In die Quellfelder (Dolby-Vision-Quelle, HDR-Quelle, Audio, Sync-Quelle) lässt sich auch eine **ISO-Datei** oder ein **Disc-Ordner mit BDMV** ziehen. Per Klick geht es ebenfalls: die ISO oder die Datei „index.bdmv“ im Ordner BDMV auswählen.
+- **Blu-ray und UHD-Blu-ray als Quelle**: In die Quellfelder (Dolby-Vision-Quelle, HDR-Quelle, Audio, Sync-Quelle) lässt sich auch eine **ISO-Datei** oder ein **Disc-Ordner mit BDMV** ziehen. Per Klick geht es ebenfalls: die ISO oder die Datei „index.bdmv“ im Ordner BDMV auswählen.
   - Hat die Disc mehrere Titel, zeigt ein Fenster alle mit Laufzeit, Größe, Tonspuren und Untertiteln. Der längste Titel (meist der Hauptfilm) ist vorgewählt; bei mehreren Fassungen (z. B. Kino und Extended) die passende wählen.
   - Eine ISO wird nur lesend als Laufwerk eingehängt und wieder ausgeworfen, sobald sie nicht mehr gewählt ist oder das Programm beendet wird.
   - Besteht der Film auf der Disc aus mehreren Abschnitten, wird er einmal verlustfrei zusammengesetzt. Dafür wird vorübergehend etwa so viel Platz gebraucht, wie der Film auf der Disc belegt (UHD: oft 50–90 GB). Die Zwischendatei wird danach gelöscht.
@@ -166,7 +166,7 @@ In diesem Bereich werden Dolby Vision, HDR10+ und HDR10-Grunddaten aus einer Que
 | Feld | Was hinein gehört |
 | --- | --- |
 | Zielfilm | Der Film, der die Daten bekommt. Muss HEVC/H.265 mit 10 Bit und HDR10-Bild (PQ) sein. Bild, Ton, Untertitel und Kapitel bleiben erhalten. |
-| Dolby-Vision-Quelle | Optional. Normalerweise ein Film mit Dolby Vision (HEVC oder AV1): Dolby Vision, HDR10+ und HDR10-Grunddaten werden daraus zusammen übernommen. 🆕 Auch eine UHD-Blu-ray (ISO oder BDMV-Ordner) ist möglich; Dolby Vision wird dort aus der zweiten Videospur gelesen. Auch HEVC-Dateien (.hevc, kompletter Videostrom oder nur die Dolby-Vision-Zusatzebene) und RPU-Dateien (.bin) werden akzeptiert; eine RPU-Datei enthält nur Dolby Vision. |
+| Dolby-Vision-Quelle | Optional. Normalerweise ein Film mit Dolby Vision (HEVC oder AV1): Dolby Vision, HDR10+ und HDR10-Grunddaten werden daraus zusammen übernommen. Auch eine UHD-Blu-ray (ISO oder BDMV-Ordner) ist möglich; Dolby Vision wird dort aus der zweiten Videospur gelesen. Auch HEVC-Dateien (.hevc, kompletter Videostrom oder nur die Dolby-Vision-Zusatzebene) und RPU-Dateien (.bin) werden akzeptiert; eine RPU-Datei enthält nur Dolby Vision. |
 | HDR-Quelle | Optional, nur nötig, wenn HDR10 (Mastering-Display, MaxCLL/MaxFALL) und/oder HDR10+ aus einer anderen Datei kommen soll als Dolby Vision, z. B. weil die Dolby-Vision-Quelle keine HDR-Daten mitbringt. Ist das Feld belegt, haben seine Daten Vorrang. |
 
 Mindestens eine der beiden Quellen muss angegeben sein. Nach dem Ablegen zeigt jedes Feld, was in der Datei steckt, z. B. „HDR10, kein Dolby Vision“ oder „Dolby Vision 8.1 – Fallback: HDR10“.
@@ -271,7 +271,8 @@ Hier wird eine Tonspur auf eine andere Bildrate umgerechnet, etwa wenn eine Tons
 ### Bedienung
 
 - Film oder reine Tonspur in das Feld ziehen (MKV, M2TS, TS, MP4, DTS, DTS-HD, AC3, E-AC3, PCM/WAV, AAC, MP3/MP2 u. a.).
-- 🆕 Eine **Blu-ray** (ISO oder BDMV-Ordner) geht ebenso: Alle Tonspuren erscheinen mit Sprache. Die neue Tonspur liegt dann neben der ISO bzw. dem Disc-Ordner.
+- Eine **Blu-ray** (ISO oder BDMV-Ordner) geht ebenso: Alle Tonspuren erscheinen mit Sprache. Die neue Tonspur liegt dann neben der ISO bzw. dem Disc-Ordner.
+- 🔧 **Fehler „tsMuxeR konnte die Tonspur nicht demuxen (Rückgabewert 3)“ behoben**: Er trat bei Audio und Sync auf, wenn Ordner- und Dateiname zusammen sehr lang waren (Windows-Grenze 259 Zeichen). Die Zwischendateien kommen dann automatisch in einen kürzeren Ordner.
 - **Tonspur** wählen. Unter „Erkannt“ steht das Format und die Bildrate des Videos.
 - **Ton läuft mit (FPS)**: Die Bildrate des Videos wird vorgeschlagen. Läuft der Ton anders (z. B. wenn nur die Tonspur vorliegt), von Hand wählen.
 - **Ziel-FPS** wählen. Daneben steht die Tempoänderung in Prozent.
@@ -332,7 +333,7 @@ Die Sprache spielt beim Vergleich keine Rolle: Verglichen werden Szenenwechsel i
 
 Ziel und Quelle lassen sich per Drag & Drop oder Klick wählen. Angeboten werden alle üblichen Film- und Tonformate (MKV, MP4, M2TS, TS, AVI, MPG, VOB, WMV, WebM … sowie die Tonformate oben).
 
-🆕 Als Quelle geht auch eine **Blu-ray oder UHD-Blu-ray** (ISO oder BDMV-Ordner): Tonspuren und Untertitel (PGS) der Disc erscheinen mit ihrer Sprache in den Listen.
+Als Quelle geht auch eine **Blu-ray oder UHD-Blu-ray** (ISO oder BDMV-Ordner): Tonspuren und Untertitel (PGS) der Disc erscheinen mit ihrer Sprache in den Listen.
 
 ### Spurauswahl
 

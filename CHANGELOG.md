@@ -2,6 +2,10 @@
 
 🆕 = neu · 🔧 = behoben
 
+## Version 1.21 (01.01.2027)
+
+- 🔧 **Fehler „tsMuxeR konnte die Tonspur nicht demuxen (Rückgabewert 3)“ behoben**: Er trat bei Audio und Sync auf, wenn Ordner- und Dateiname zusammen sehr lang waren (Windows-Grenze 259 Zeichen). Die Zwischendateien kommen dann automatisch in einen kürzeren Ordner.
+
 ## Version 1.20 (31.12.2026)
 
 - 🆕 **Blu-ray und UHD-Blu-ray als Quelle**: ISO-Datei oder Disc-Ordner (BDMV) direkt in das Quellfeld ziehen – in der DV/HDR Injection, bei Audio und in Sync. Hat die Disc mehrere Titel, zeigt ein Fenster alle mit Laufzeit, Tonspuren und Untertiteln; der längste ist vorgewählt.
